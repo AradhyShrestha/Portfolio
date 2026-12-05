@@ -2359,6 +2359,8 @@ export default function InfiniteMenu({
             <canvas
                 id="infinite-grid-menu-canvas"
                 ref={canvasRef}
+                role="img"
+                aria-label="Interactive portfolio project showcase"
                 className="
                     relative
                     h-full
