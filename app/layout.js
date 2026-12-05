@@ -201,6 +201,7 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased `}
     >
       <head>
+      <meta name="google-site-verification" content="mCgE-74n5-eiRLg7S_Wdx2Ul9-27jKaXLoed8cJmJCU" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
