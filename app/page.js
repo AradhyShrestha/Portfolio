@@ -32,32 +32,37 @@ const items = [
   {
     image: "/chatapp.png",
     link: "https://unrealchat.vercel.app/",
-    title: "ChatApp",
-    description: "This is pretty cool, right?",
+    title: "JustChat",
+    description:
+      "A real-time chat application for conversations and community discussions.",
   },
   {
     image: "/ai.png",
     link: "https://insight-iq-ai.vercel.app/",
     title: "Insight-Iq AI",
-    description: "This is pretty cool, right?",
+    description:
+      "An AI-powered application for insights and intelligent information analysis.",
   },
   {
     image: "/blog.png",
     link: "https://blog-aradhy.vercel.app/",
-    title: "Blog",
-    description: "This is pretty cool, right?",
+    title: "Developer Blog",
+    description:
+      "A modern blog platform for publishing and exploring developer content.",
   },
   {
     image: "/url.png",
     link: "https://linkly-vert.vercel.app",
-    title: "Url Shortner",
-    description: "This is pretty cool, right?",
+    title: "Linkly URL Shortener",
+    description:
+      "A fast URL shortening application for creating and managing shareable links.",
   },
   {
     image: "/ecommerce.png",
     link: "https://mushed.vercel.app/",
-    title: "Ecommerce App",
-    description: "This is pretty cool, right?",
+    title: "Mushed Ecommerce",
+    description:
+      "A modern ecommerce experience for discovering and purchasing products.",
   },
 ];
 
@@ -277,7 +282,7 @@ export default function Home() {
             <div className="max-w-6xl">
 
               <h1 className="max-w-5xl text-[clamp(3.3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
-                Building digital
+                Aradhy Shrestha — Building digital
                 <br />
 
                 <span className="bg-gradient-to-r from-white via-[#bcaeff] to-[#6f4cff] bg-clip-text text-transparent">
@@ -313,7 +318,7 @@ export default function Home() {
                   href="#contact"
                   className="inline-flex min-h-12 items-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white/30 hover:bg-white/10 sm:px-7 sm:py-3.5"
                 >
-                  Let's Connect
+                  Let&apos;s Connect
                 </a>
 
               </div>
@@ -664,6 +669,31 @@ export default function Home() {
 
             </div>
 
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {items.map((project) => (
+                <article
+                  key={project.title}
+                  className="rounded-2xl border border-white/10 p-5"
+                >
+                  <h3 className="text-lg font-semibold text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-white/45">
+                    {project.description}
+                  </p>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex text-sm text-[#a997ff] hover:text-white"
+                    aria-label={`Visit ${project.title}`}
+                  >
+                    Visit project ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+
             <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10 md:grid-cols-3">
 
               <div>
@@ -732,7 +762,7 @@ export default function Home() {
             </div>
 
             <h2 className="max-w-6xl text-[clamp(3rem,9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-white">
-              Let's create
+              Let&apos;s create
               <br />
 
               <span className="bg-gradient-to-r from-white via-[#bcaeff] to-[#6f4cff] bg-clip-text text-transparent">
