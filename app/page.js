@@ -1,12 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 
-import RippleGrid from "@/components/RippleGrid";
 import StaggeredMenu from "@/components/StaggeredMenu";
-import VariableProximity from "@/components/VariableProximity";
 import LogoLoop from "@/components/LogoLoop";
-import InfiniteMenu from "@/components/InfiniteMenu";
+import LazyInfiniteMenu from "@/components/LazyInfiniteMenu";
+
+const RippleGrid = dynamic(() => import("@/components/RippleGrid"), {
+  ssr: false,
+});
 
 import {
   SiHtml5,
@@ -30,35 +33,35 @@ import {
 
 const items = [
   {
-    image: "/chatapp.png",
+    image: "/chatapp.webp",
     link: "https://unrealchat.vercel.app/",
     title: "JustChat",
     description:
       "A real-time chat application for conversations and community discussions.",
   },
   {
-    image: "/ai.png",
+    image: "/ai.webp",
     link: "https://insight-iq-ai.vercel.app/",
     title: "Insight-Iq AI",
     description:
       "An AI-powered application for insights and intelligent information analysis.",
   },
   {
-    image: "/blog.png",
+    image: "/blog.webp",
     link: "https://blog-aradhy.vercel.app/",
     title: "Developer Blog",
     description:
       "A modern blog platform for publishing and exploring developer content.",
   },
   {
-    image: "/url.png",
+    image: "/url.webp",
     link: "https://linkly-vert.vercel.app",
     title: "Linkly URL Shortener",
     description:
       "A fast URL shortening application for creating and managing shareable links.",
   },
   {
-    image: "/ecommerce.png",
+    image: "/ecommerce.webp",
     link: "https://mushed.vercel.app/",
     title: "Mushed Ecommerce",
     description:
@@ -220,7 +223,6 @@ export default function Home() {
             openMenuButtonColor="#000"
             changeMenuColorOnOpen={true}
             colors={["#B497CF", "#5227FF"]}
-            logoUrl="/hero.png"
             accentColor="#5227FF"
             onMenuOpen={() => {
               setIsMenuOpen(true);
@@ -375,15 +377,9 @@ export default function Home() {
             </div>
 
             <div className="mx-auto max-w-6xl lg:mx-0">
-              <VariableProximity
-                label="I’m a developer who loves turning ideas into experiences."
-                fromFontVariationSettings="'wght' 400"
-                toFontVariationSettings="'wght' 800"
-                containerRef={null}
-                radius={160}
-                falloff="linear"
-                className="text-[clamp(2.8rem,8vw,6rem)] font-semibold leading-[0.92] tracking-[-0.05em]"
-              />
+              <p className="text-[clamp(2.8rem,8vw,6rem)] font-semibold leading-[0.92] tracking-[-0.05em]">
+                I’m a developer who loves turning ideas into experiences.
+              </p>
             </div>
 
             <div className="mt-16 grid gap-14 sm:mt-20 lg:mt-24 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
@@ -514,15 +510,10 @@ export default function Home() {
             </div>
 
             <div className="mt-20 border-t border-white/10 pt-10 sm:mt-28 sm:pt-12">
-              <VariableProximity
-                label="I’m not trying to build more websites. I’m trying to build experiences worth remembering."
-                fromFontVariationSettings="'wght' 350"
-                toFontVariationSettings="'wght' 700"
-                containerRef={null}
-                radius={180}
-                falloff="linear"
-                className="max-w-6xl text-[clamp(1.8rem,4vw,4.5rem)] leading-[1.15] tracking-[-0.035em] text-white/40"
-              />
+              <p className="max-w-6xl text-[clamp(1.8rem,4vw,4.5rem)] leading-[1.15] tracking-[-0.035em] text-white/40">
+                I’m not trying to build more websites. I’m trying to build
+                experiences worth remembering.
+              </p>
             </div>
 
           </div>
@@ -662,7 +653,7 @@ export default function Home() {
                 }}
               >
                 {/* ANIMATION + PROPS EXACTLY SAME */}
-                <InfiniteMenu
+                <LazyInfiniteMenu
                   items={items}
                   scale={1}
                 />

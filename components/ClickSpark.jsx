@@ -21,7 +21,7 @@ export default function ClickSpark({
     const ctx = canvas.getContext('2d');
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
@@ -34,9 +34,16 @@ export default function ClickSpark({
 
     resize();
 
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    let animationId = null;
+
     window.addEventListener('resize', resize);
 
     const handleClick = (e) => {
+      if (prefersReducedMotion) return;
+
       const now = performance.now();
 
       for (let i = 0; i < sparkCount; i++) {
@@ -47,11 +54,16 @@ export default function ClickSpark({
           startTime: now,
         });
       }
+
+      const maxSparks = sparkCount * 32;
+      if (sparksRef.current.length > maxSparks) {
+        sparksRef.current = sparksRef.current.slice(-maxSparks);
+      }
+
+      if (animationId === null) {
+        animationId = requestAnimationFrame(animate);
+      }
     };
-
-    window.addEventListener('click', handleClick);
-
-    let animationId;
 
     const animate = (time) => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -106,15 +118,18 @@ export default function ClickSpark({
         return true;
       });
 
-      animationId = requestAnimationFrame(animate);
+      animationId =
+        sparksRef.current.length > 0
+          ? requestAnimationFrame(animate)
+          : null;
     };
 
-    animationId = requestAnimationFrame(animate);
+    window.addEventListener('click', handleClick);
 
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('click', handleClick);
-      cancelAnimationFrame(animationId);
+      if (animationId !== null) cancelAnimationFrame(animationId);
     };
   }, [
     sparkColor,

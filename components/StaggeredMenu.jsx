@@ -9,7 +9,7 @@ export const StaggeredMenu = ({
   displaySocials = true,
   displayItemNumbering = true,
   className,
-  logoUrl = '/src/assets/logos/reactbits-gh-white.svg',
+  logoUrl = null,
   menuButtonColor = '#fff',
   openMenuButtonColor = '#fff',
   changeMenuColorOnOpen = true,
@@ -387,14 +387,20 @@ export const StaggeredMenu = ({
           aria-label="Main navigation header">
           <div
             className="sm-logo flex items-center select-none pointer-events-auto"
-            aria-label="Logo">
-            <img
-              src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
-              alt="Logo"
-              className="sm-logo-img block h-8 w-auto object-contain"
-              draggable={false}
-              width={110}
-              height={24} />
+            aria-label="Aradhy Shrestha">
+            {logoUrl ? (
+              <img
+                src={logoUrl}
+                alt="Aradhy Shrestha"
+                className="sm-logo-img block h-8 w-auto object-contain"
+                draggable={false}
+                width={110}
+                height={24} />
+            ) : (
+              <span className="text-sm font-semibold tracking-wide text-white">
+                Aradhy Shrestha
+              </span>
+            )}
           </div>
 
           <button

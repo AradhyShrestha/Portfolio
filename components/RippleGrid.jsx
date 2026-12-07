@@ -200,7 +200,12 @@ void main() {
     }
     resize();
 
-    let animationFrameId;
+    let animationFrameId = null;
+    let isInViewport = false;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
     const render = t => {
       uniforms.iTime.value = t * 0.001;
 
@@ -212,17 +217,64 @@ void main() {
       const targetInfluence = mouseInfluenceRef.current;
       uniforms.mouseInfluence.value += (targetInfluence - currentInfluence) * 0.05;
 
-      uniforms.mousePosition.value = [mousePositionRef.current.x, mousePositionRef.current.y];
+      uniforms.mousePosition.value[0] = mousePositionRef.current.x;
+      uniforms.mousePosition.value[1] = mousePositionRef.current.y;
 
       renderer.render({ scene: mesh });
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion.matches && isInViewport && !document.hidden) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = null;
+      }
     };
 
-    animationFrameId = requestAnimationFrame(render);
-
     const container = containerRef.current;
+    const startRendering = () => {
+      if (prefersReducedMotion.matches) {
+        render(0);
+      } else if (isInViewport && !document.hidden && animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    const stopRendering = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isInViewport = entry.isIntersecting;
+      if (isInViewport) {
+        startRendering();
+      } else {
+        stopRendering();
+      }
+    });
+    visibilityObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopRendering();
+      } else {
+        startRendering();
+      }
+    };
+
+    const handleMotionPreferenceChange = () => {
+      stopRendering();
+      startRendering();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    prefersReducedMotion.addEventListener('change', handleMotionPreferenceChange);
+
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopRendering();
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      prefersReducedMotion.removeEventListener('change', handleMotionPreferenceChange);
       window.removeEventListener('resize', resize);
       if (mouseInteraction && container) {
         container.removeEventListener('mousemove', handleMouseMove);

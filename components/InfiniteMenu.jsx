@@ -1132,6 +1132,8 @@ class InfiniteGridMenu {
     #deltaTime = 0;
     #deltaFrames = 0;
     #frames = 0;
+    animationFrameId = null;
+    isRunning = false;
 
     camera = {
         matrix: mat4.create(),
@@ -1223,6 +1225,8 @@ class InfiniteGridMenu {
     }
 
     run(time = 0) {
+        if (!this.isRunning) return;
+
         this.#deltaTime =
             Math.min(
                 32,
@@ -1244,9 +1248,33 @@ class InfiniteGridMenu {
 
         this.#render();
 
-        requestAnimationFrame(
+        this.animationFrameId = requestAnimationFrame(
             (t) => this.run(t)
         );
+    }
+
+    start() {
+        if (this.isRunning) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            this.#animate(0);
+            this.#render();
+            return;
+        }
+
+        this.isRunning = true;
+        this.animationFrameId = requestAnimationFrame(
+            (time) => this.run(time)
+        );
+    }
+
+    stop() {
+        this.isRunning = false;
+
+        if (this.animationFrameId !== null) {
+            cancelAnimationFrame(this.animationFrameId);
+            this.animationFrameId = null;
+        }
     }
 
     #init(onInit) {
@@ -1651,6 +1679,10 @@ class InfiniteGridMenu {
                     gl.TEXTURE_2D,
                     null
                 );
+
+                if (!this.isRunning) {
+                    this.#render();
+                }
             }
         );
     }
@@ -2284,28 +2316,25 @@ export default function InfiniteMenu({
                 );
             };
 
-        try {
-            sketch =
-                new InfiniteGridMenu(
-                    canvas,
-                    finalItems,
-                    handleActiveItem,
-                    setIsMoving,
-                    (instance) => {
-                        console.log(
-                            "InfiniteMenu initialized"
-                        );
-                    },
-                    scale
-                );
+        const initializeSketch = () => {
+            if (!sketch) {
+                try {
+                    sketch = new InfiniteGridMenu(
+                        canvas,
+                        finalItems,
+                        handleActiveItem,
+                        setIsMoving,
+                        null,
+                        scale
+                    );
+                } catch (error) {
+                    console.error("InfiniteMenu error:", error);
+                    return;
+                }
+            }
 
-            sketch.run();
-        } catch (error) {
-            console.error(
-                "InfiniteMenu error:",
-                error
-            );
-        }
+            sketch.start();
+        };
 
         const handleResize =
             () => {
@@ -2314,6 +2343,15 @@ export default function InfiniteMenu({
                 }
             };
 
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                initializeSketch();
+            } else {
+                sketch?.stop();
+            }
+        }, { rootMargin: "200px 0px" });
+
+        observer.observe(canvas);
         window.addEventListener(
             "resize",
             handleResize
@@ -2322,10 +2360,13 @@ export default function InfiniteMenu({
         handleResize();
 
         return () => {
+            observer.disconnect();
             window.removeEventListener(
                 "resize",
                 handleResize
             );
+            sketch?.stop();
+            sketch?.gl?.getExtension("WEBGL_lose_context")?.loseContext();
         };
     }, [finalItems, scale]);
 
