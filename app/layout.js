@@ -1,20 +1,8 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ClickSpark from "@/components/ClickSpark";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://aradhyshrestha.github.io/Portfolio";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const viewport = {
   width: "device-width",
@@ -40,6 +28,11 @@ export const metadata = {
     "web developer in India",
     "frontend developer",
     "AI web applications",
+    "Data Science",
+    "AI Engineering",
+    "Generative AI",
+    "Machine Learning",
+    "Deep Learning",
   ],
   authors: [{ name: "Aradhy Shrestha", url: siteUrl }],
   creator: "Aradhy Shrestha",
@@ -117,6 +110,11 @@ export default function RootLayout({ children }) {
           "MongoDB",
           "Python",
           "Artificial Intelligence",
+          "Data Science",
+          "AI Engineering",
+          "Generative AI",
+          "Machine Learning",
+          "Deep Learning",
         ],
       },
       {
@@ -141,7 +139,7 @@ export default function RootLayout({ children }) {
       {
         "@type": "ItemList",
         "@id": `${siteUrl}/#projects`,
-        name: "Web Development Projects by Aradhy Shrestha",
+        name: "Projects by Aradhy Shrestha",
         itemListElement: [
           {
             "@type": "ListItem",
@@ -190,6 +188,50 @@ export default function RootLayout({ children }) {
               url: "https://mushed.vercel.app/",
             },
           },
+          {
+            "@type": "ListItem",
+            position: 6,
+            item: {
+              "@type": "WebApplication",
+              name: "Word Completion",
+              description:
+                "An LSTM-based next-word prediction app built with Streamlit.",
+              url: "https://word-completion.streamlit.app/",
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 7,
+            item: {
+              "@type": "WebApplication",
+              name: "Heart Attack Predictor",
+              description:
+                "A machine-learning app that predicts heart attack risk from health details.",
+              url: "https://firstmodelaradhy.streamlit.app/",
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 8,
+            item: {
+              "@type": "WebApplication",
+              name: "Generative AI Chatbot",
+              description:
+                "A generative AI chatbot with selectable conversation modes.",
+              url: "https://agenticaihi.streamlit.app/",
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 9,
+            item: {
+              "@type": "WebApplication",
+              name: "Depression Predictor",
+              description:
+                "A machine-learning app that estimates depression risk from personal and social information.",
+              url: "https://depression-predictor-as.streamlit.app/",
+            },
+          },
         ],
       },
     ],
@@ -198,10 +240,17 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased `}
+      className="h-full antialiased"
     >
       <head>
-      <meta name="google-site-verification" content="mCgE-74n5-eiRLg7S_Wdx2Ul9-27jKaXLoed8cJmJCU" />
+        <meta
+          name="google-site-verification"
+          content="mCgE-74n5-eiRLg7S_Wdx2Ul9-27jKaXLoed8cJmJCU"
+        />
+        <meta
+          name="p:domain_verify"
+          content="269ea322a1cd524e6d2e7bfc213be362"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -209,17 +258,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
-        <ClickSpark
-          sparkColor="#ffffff"
-          sparkSize={10}
-          sparkRadius={15}
-          sparkCount={8}
-          duration={400}
-        >
-          {children}
-        </ClickSpark>
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

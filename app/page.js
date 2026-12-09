@@ -1,15 +1,4 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { useState } from "react";
-
-import StaggeredMenu from "@/components/StaggeredMenu";
-import LogoLoop from "@/components/LogoLoop";
-import LazyInfiniteMenu from "@/components/LazyInfiniteMenu";
-
-const RippleGrid = dynamic(() => import("@/components/RippleGrid"), {
-  ssr: false,
-});
+import Image from "next/image";
 
 import {
   SiHtml5,
@@ -67,6 +56,42 @@ const items = [
     description:
       "A modern ecommerce experience for discovering and purchasing products.",
   },
+  {
+    link: "https://word-completion.streamlit.app/",
+    title: "Word Completion",
+    image: "/word.png",
+    description:
+      "An LSTM-based next-word prediction app built with Streamlit.",
+  },
+  {
+    link: "https://firstmodelaradhy.streamlit.app/",
+    title: "Heart Attack Predictor",
+    image: "/diasease.png",
+    description:
+      "A machine-learning app that predicts heart attack risk from health details.",
+  },
+  {
+    link: "https://agenticaihi.streamlit.app/",
+    title: "Generative AI Chatbot",
+    image: "/genai.png",
+    description:
+      "A generative AI chatbot with selectable conversation modes.",
+  },
+  {
+    link: "https://depression-predictor-as.streamlit.app/",
+    title: "Depression Predictor",
+    image: "/depression.png",
+    description:
+      "A machine-learning app that estimates depression risk from personal and social information.",
+  },
+];
+
+const specializations = [
+  "Data Science",
+  "AI Engineering",
+  "Generative AI (Gen AI)",
+  "Machine Learning (ML)",
+  "Deep Learning (DL)",
 ];
 
 /* ========================================================= */
@@ -141,126 +166,91 @@ const techLogos = [
   },
 ];
 
-/* ========================================================= */
-/* NAV */
-/* ========================================================= */
-
-const menuItems = [
-  {
-    label: "Home",
-    ariaLabel: "Go to home page",
-    link: "/",
-  },
-  {
-    label: "About",
-    ariaLabel: "Learn about us",
-    link: "#about",
-  },
-  {
-    label: "Skills",
-    ariaLabel: "Skills I can Deliver",
-    link: "#skills",
-  },
-  {
-    label: "Projects",
-    ariaLabel: "Projects I have Built",
-    link: "#projects",
-  },
-  {
-    label: "Contact",
-    ariaLabel: "Get in touch",
-    link: "#contact",
-  },
-];
-
-const socialItems = [
-  {
-    label: "Instagram",
-    link: "https://instagram.com/Aradhysh_18",
-  },
-  {
-    label: "GitHub",
-    link: "https://github.com/AradhyShrestha",
-  },
-  {
-    label: "LinkedIn",
-    link: "https://www.linkedin.com/in/aradhy-shrestha-2a1343391",
-  },
-];
-
 export default function Home() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   return (
     <main className="min-h-screen bg-[#050509] text-white">
-    <meta name="p:domain_verify" content="269ea322a1cd524e6d2e7bfc213be362"/>
 
       {/* ===================================================== */}
       {/* HERO + NAV */}
       {/* ===================================================== */}
 
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
-
-        {/* ================================================= */}
-        {/* NAV */}
-        {/* ================================================= */}
-
+      <section
+        id="home"
+        className="relative flex min-h-screen items-center justify-center overflow-hidden"
+      >
         <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
           style={{
-            height: "100vh",
-            width: "100%",
-            position: "relative",
-            zIndex: 100,
+            backgroundImage:
+              "radial-gradient(ellipse at 50% 45%, rgba(82,39,255,.2), transparent 58%), linear-gradient(rgba(188,174,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(188,174,255,.055) 1px, transparent 1px)",
+            backgroundSize: "100% 100%, 64px 64px, 64px 64px",
+            maskImage:
+              "radial-gradient(ellipse at center, black 0%, transparent 78%)",
           }}
-        >
-          <StaggeredMenu
-            position="left"
-            items={menuItems}
-            socialItems={socialItems}
-            displaySocials
-            displayItemNumbering={false}
-            menuButtonColor="#ffffff"
-            openMenuButtonColor="#000"
-            changeMenuColorOnOpen={true}
-            colors={["#B497CF", "#5227FF"]}
-            accentColor="#5227FF"
-            onMenuOpen={() => {
-              setIsMenuOpen(true);
-              console.log("Menu opened");
-            }}
-            onMenuClose={() => {
-              setIsMenuOpen(false);
-              console.log("Menu closed");
-            }}
-          />
-        </div>
+        />
 
-        {/* ================================================= */}
-        {/* RIPPLE GRID — UNCHANGED */}
-        {/* ================================================= */}
+        <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-6 sm:px-8 lg:px-16">
+          <a
+            href="#home"
+            className="text-sm font-semibold tracking-wide text-white"
+          >
+            Aradhy Shrestha
+          </a>
 
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            position: "absolute",
-            inset: 0,
-          }}
-        >
-          <RippleGrid
-            enableRainbow={false}
-            gridColor="#5227FF"
-            rippleIntensity={0.05}
-            gridSize={10}
-            gridThickness={15}
-            mouseInteraction
-            mouseInteractionRadius={0.8}
-            opacity={1}
-            fadeDistance={1.5}
-            vignetteStrength={2}
-            glowIntensity={0.1}
-            gridRotation={0}
-          />
+          <details className="group relative">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 text-sm text-white backdrop-blur-md transition-colors hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+              <span>Menu</span>
+              <span
+                aria-hidden="true"
+                className="text-[#bcaeff] transition-transform group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <nav
+              aria-label="Main navigation"
+              className="absolute right-0 top-14 w-56 rounded-2xl border border-white/10 bg-[#0b0a14]/95 p-3 shadow-2xl backdrop-blur-xl"
+            >
+              <ul className="space-y-1">
+                {[
+                  ["Home", "#home"],
+                  ["About", "#about"],
+                  ["Skills", "#skills"],
+                  ["Projects", "#projects"],
+                  ["Contact", "#contact"],
+                ].map(([label, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="block rounded-xl px-4 py-3 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex gap-4 border-t border-white/10 px-4 pt-3">
+                {[
+                  ["GitHub", "https://github.com/AradhyShrestha"],
+                  [
+                    "LinkedIn",
+                    "https://www.linkedin.com/in/aradhy-shrestha-2a1343391",
+                  ],
+                ].map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-white/45 transition-colors hover:text-white"
+                  >
+                    {label} ↗
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </details>
         </div>
 
         {/* ================================================= */}
@@ -268,17 +258,7 @@ export default function Home() {
         {/* ================================================= */}
 
         <div
-          className={`
-            absolute inset-0 z-10
-            flex items-center
-            px-5 sm:px-8 lg:px-16
-            pointer-events-none
-            transition-all duration-500 ease-in-out
-            ${isMenuOpen
-              ? "translate-x-[170px] sm:translate-x-[220px] lg:translate-x-[280px]"
-              : "translate-x-0"
-            }
-          `}
+          className="pointer-events-none absolute inset-0 z-10 flex items-center px-5 sm:px-8 lg:px-16"
         >
           <div className="mx-auto w-full max-w-7xl">
 
@@ -364,7 +344,7 @@ export default function Home() {
 
         <section
           id="about"
-          className="relative z-10 overflow-hidden border-t border-white/5 bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16 lg:py-40"
+          className="defer-about relative z-10 overflow-hidden border-t border-white/5 bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16 lg:py-40"
         >
           <div className="mx-auto max-w-7xl">
 
@@ -527,7 +507,7 @@ export default function Home() {
 
         <section
           id="skills"
-          className="relative overflow-hidden bg-[#050509] py-20 sm:py-24 lg:py-32"
+          className="defer-skills relative overflow-hidden bg-[#050509] py-20 sm:py-24 lg:py-32"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
 
@@ -551,30 +531,26 @@ export default function Home() {
             </p>
           </div>
 
-          {/* LogoLoop — UNCHANGED */}
-          <div
-            className="relative mt-8 w-full overflow-hidden sm:mt-12"
-            style={{
-              height: "clamp(170px, 22vw, 220px)",
-            }}
+          <ul
+            aria-label="Technologies"
+            className="mx-auto mt-10 grid max-w-7xl grid-cols-2 gap-3 px-5 sm:mt-14 sm:grid-cols-3 sm:px-8 md:grid-cols-4 lg:grid-cols-7 lg:px-16"
           >
-            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-12 bg-gradient-to-r from-[#050509] to-transparent sm:w-32 lg:w-48" />
-
-            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-12 bg-gradient-to-l from-[#050509] to-transparent sm:w-32 lg:w-48" />
-
-            <LogoLoop
-              logos={techLogos}
-              speed={100}
-              direction="left"
-              logoHeight={95}
-              gap={60}
-              hoverSpeed={0}
-              scaleOnHover
-              fadeOut
-              fadeOutColor="#050509"
-              ariaLabel="Technology partners"
-            />
-          </div>
+            {techLogos.map(({ node, title, href }) => (
+              <li key={title}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-14 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 text-sm text-white/60 transition-colors hover:border-white/20 hover:text-white"
+                >
+                  <span aria-hidden="true" className="text-xl text-[#a997ff]">
+                    {node}
+                  </span>
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <div className="mx-auto mt-8 max-w-7xl px-5 sm:mt-10 sm:px-8 lg:px-16">
 
@@ -586,15 +562,23 @@ export default function Home() {
                 and challenges.
               </p>
 
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                <span className="rounded-full border border-white/10 px-3 py-2 text-[11px] text-white/40 sm:px-4 sm:text-xs">
-                  Web Development
-                </span>
-
-                <span className="rounded-full border border-white/10 px-3 py-2 text-[11px] text-white/40 sm:px-4 sm:text-xs">
-                  Data Analytics
-                </span>
-              </div>
+              <ul
+                aria-label="Specializations"
+                className="flex flex-wrap gap-2 sm:gap-3"
+              >
+                {[
+                  "Web Development",
+                  "Data Analytics",
+                  ...specializations,
+                ].map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-white/10 px-3 py-2 text-[11px] text-white/40 sm:px-4 sm:text-xs"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
 
             </div>
           </div>
@@ -608,7 +592,7 @@ export default function Home() {
 
         <section
           id="projects"
-          className="relative overflow-hidden bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16"
+          className="defer-projects relative overflow-hidden bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16"
         >
           <div className="mx-auto max-w-7xl">
 
@@ -635,52 +619,53 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="relative w-full">
-
-              <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
-
-              <div
-                className="
-          relative
-          mt-6
-          w-full
-          overflow-hidden
-          sm:mt-8
-        "
-                style={{
-                  height: "clamp(520px, 85vw, 700px)",
-                  position: "relative",
-                }}
-              >
-                {/* ANIMATION + PROPS EXACTLY SAME */}
-                <LazyInfiniteMenu
-                  items={items}
-                  scale={1}
-                />
-              </div>
-
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((project) => (
                 <article
                   key={project.title}
-                  className="rounded-2xl border border-white/10 p-5"
+                  className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-[#8d75ff]/50"
                 >
-                  <h3 className="text-lg font-semibold text-white">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-white/45">
-                    {project.description}
-                  </p>
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex text-sm text-[#a997ff] hover:text-white"
+                    className="block"
                     aria-label={`Visit ${project.title}`}
                   >
-                    Visit project ↗
+                    <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} application screenshot`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full flex-col justify-between bg-[radial-gradient(ellipse_at_75%_25%,rgba(125,98,255,.32),transparent_55%),linear-gradient(135deg,#17132b,#090910)] p-6 transition-transform duration-500 group-hover:scale-105 sm:p-8">
+                          <span className="text-xs uppercase tracking-[0.25em] text-white/45">
+                            Streamlit App
+                          </span>
+                          <span className="text-2xl font-semibold tracking-tight text-white/85 sm:text-3xl">
+                            {project.image}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <h3 className="flex items-center justify-between gap-3 text-lg font-semibold text-white">
+                        {project.title}
+                        <span
+                          aria-hidden="true"
+                          className="text-[#a997ff] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                        >
+                          ↗
+                        </span>
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-white/45">
+                        {project.description}
+                      </p>
+                    </div>
                   </a>
                 </article>
               ))}
@@ -739,7 +724,7 @@ export default function Home() {
 
         <section
           id="contact"
-          className="relative overflow-hidden border-t border-white/5 bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16 lg:py-36"
+          className="defer-contact relative overflow-hidden border-t border-white/5 bg-[#050509] px-5 py-28 sm:px-8 sm:py-32 lg:px-16 lg:py-36"
         >
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5227FF]/10 blur-[120px] sm:h-[450px] sm:w-[450px] sm:blur-[150px] lg:h-[550px] lg:w-[550px] lg:blur-[170px]" />
 

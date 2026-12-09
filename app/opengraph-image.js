@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+export const dynamic = "force-static";
 export const alt = "Aradhy Shrestha - Full-Stack Web Developer";
 export const size = {
   width: 1200,
