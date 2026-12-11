@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/strip-runtime-js.js",
+    "start": "node scripts/serve-static.js",
     "lint": "eslint"
   },
   "dependencies": {
